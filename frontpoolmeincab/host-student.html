@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host - PoolMeIn Inc.</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf/turf.min.js"></script> <!-- Include turf.js here -->
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0,0,0);
+            background-color: rgba(0,0,0,0.4);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .select-map-btn {
+            background-color: #007bff;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            height: 45px;
+        }
+        .select-map-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+     
+        <nav>
+            <a href="host-student.html" class="active">Host</a>
+            <a href="available-cabs-student.html">Available Cabs</a>
+            <a href="travel-details-student.html">Travel Details</a>
+            <a href="history-student.html">History</a>
+            <a href="student-profile.html">Profile</a>
+        </nav>
+        <div class="underline"></div>
+    </header>
+    <main>
+        <section class="host-form">
+            <form id="hostTripForm">
+                <input type="hidden" id="userId" name="userId" value="">
+                <label for="startingPoint">Starting Point</label>
+                <div class="input-group">
+                    <input type="text" id="startingPoint" name="startingPoint" required>
+                    <button type="button" id="startingPointBtn" class="select-map-btn">Map</button>
+                </div>
+
+                <label for="destination">Destination</label>
+                <div class="input-group">
+                    <input type="text" id="destination" name="destination" required>
+                    <button type="button" id="destinationBtn" class="select-map-btn">Map</button>
+                </div>
+
+                <label for="carType">Car Type</label>
+                <select id="carType" name="carType" required>
+                    <option value="Sedan">Sedan</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Compact">Compact</option>
+                </select>
+
+                <label for="tripType">One/Two Way</label>
+                <select id="tripType" name="tripType" required>
+                    <option value="One Way">One Way</option>
+                    <option value="Two Way">Two Way</option>
+                </select>
+
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+
+                <label for="departureTime">Departure Time</label>
+                <input type="time" id="departureTime" name="departureTime" required>
+
+                <label for="arrivalTime">Estimated Reach Time</label>
+                <input type="time" id="arrivalTime" name="arrivalTime" required readonly>
+
+                <label for="price">Price</label>
+                <input type="text" id="price" name="price" required readonly>
+
+                <button type="submit" class="btn">Host</button>
+            </form>
+        </section>
+        
+        <!-- The Modal -->
+        <div id="mapModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="map"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="social-media">
+            <a href="#"><img src="images/facebook-icon.png" alt="Facebook"></a>
+            <a href="#"><img src="images/twitter-icon.png" alt="Twitter"></a>
+        </div>
+        <p>&copy; 2024 PoolMeIn Inc. All rights reserved.</p>
+    </footer>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+       document.addEventListener('DOMContentLoaded', function() {
+    // Fetch current user ID
+    const userId = localStorage.getItem('userId'); // Assuming userId is stored in localStorage after login
+    document.getElementById('userId').value = userId;
+
+    console.log('User ID:', userId); // Add this line
+
+    var map = L.map('map').setView([20.5937, 78.9629], 5); // Centered on India
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var startingPointInput = document.getElementById('startingPoint');
+    var destinationInput = document.getElementById('destination');
+
+    var startingMarker;
+    var destinationMarker;
+    var geocoder = L.Control.Geocoder.nominatim();
+
+    // Add the search control
+    var searchControl = L.Control.geocoder({
+        collapsed: false,
+        placeholder: 'Search for location...',
+        defaultMarkGeocode: false
+    }).on('markgeocode', function(e) {
+        var latlng = e.geocode.center;
+        map.setView(latlng, 16);
+        if (!startingMarker) {
+            startingMarker = L.marker(latlng).addTo(map);
+            startingPointInput.value = e.geocode.name;
+        } else if (!destinationMarker) {
+            destinationMarker = L.marker(latlng).addTo(map);
+            destinationInput.value = e.geocode.name;
+        }
+    }).addTo(map);
+
+    // Modal handling
+    var modal = document.getElementById('mapModal');
+    var span = document.getElementsByClassName('close')[0];
+
+    var currentInput = null;
+
+    document.getElementById('startingPointBtn').onclick = function() {
+        currentInput = startingPointInput;
+        modal.style.display = 'block';
+        map.invalidateSize();
+    }
+
+    document.getElementById('destinationBtn').onclick = function() {
+        currentInput = destinationInput;
+        modal.style.display = 'block';
+        map.invalidateSize();
+    }
+
+    span.onclick = function() {
+        modal.style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+
+    map.on('click', function(e) {
+        geocoder.reverse(e.latlng, map.options.crs.scale(map.getZoom()), function(results) {
+            var result = results[0];
+            if (result && currentInput) {
+                if (currentInput === startingPointInput) {
+                    if (startingMarker) map.removeLayer(startingMarker);
+                    startingMarker = L.marker(e.latlng).addTo(map);
+                } else if (currentInput === destinationInput) {
+                    if (destinationMarker) map.removeLayer(destinationMarker);
+                    destinationMarker = L.marker(e.latlng).addTo(map);
+                }
+                currentInput.value = result.name;
+                modal.style.display = 'none';
+
+                // Calculate distance, estimated arrival time, and price
+                calculateDistance();
+            }
+        });
+    });
+
+    function calculateDistance() {
+    if (!startingMarker || !destinationMarker) {
+        return;
+    }
+
+    const startCoords = startingMarker.getLatLng();
+    const endCoords = destinationMarker.getLatLng();
+    const from = turf.point([startCoords.lng, startCoords.lat]);
+    const to = turf.point([endCoords.lng, endCoords.lat]);
+    const options = { units: 'kilometers' };
+    const distance = turf.distance(from, to, options);
+
+    // Display the distance
+
+    // Calculate the estimated arrival time
+    calculateEstimatedArrivalTime(distance);
+
+    // Only calculate price if departure time is entered
+    const departureTime = document.getElementById('departureTime').value;
+    if (departureTime) {
+        calculatePrice(distance);
+    }
+}
+    function calculateEstimatedArrivalTime(distance) {
+        const carType = document.getElementById('carType').value;
+        const departureTime = document.getElementById('departureTime').value;
+
+        let speed; // Speed in km/h
+        if (carType === 'Compact') {
+            speed = 80;
+        } else if (carType === 'Sedan') {
+            speed = 100;
+        } else if (carType === 'SUV') {
+            speed = 120;
+        }
+
+        const travelTime = distance / speed; // Travel time in hours
+
+        // Convert departure time to Date object
+        const [departureHour, departureMinute] = departureTime.split(':');
+        const departureDate = new Date();
+        departureDate.setHours(parseInt(departureHour));
+        departureDate.setMinutes(parseInt(departureMinute));
+        departureDate.setSeconds(0);
+
+        // Calculate arrival time
+        const arrivalDate = new Date(departureDate.getTime() + travelTime * 60 * 60 * 1000);
+
+        const arrivalHours = arrivalDate.getHours().toString().padStart(2, '0');
+        const arrivalMinutes = arrivalDate.getMinutes().toString().padStart(2, '0');
+
+        document.getElementById('arrivalTime').value = `${arrivalHours}:${arrivalMinutes}`;
+    }
+
+    function calculatePrice(distance) {
+    const carType = document.getElementById('carType').value;
+    const departureTime = document.getElementById('departureTime').value;
+    const tripType = document.getElementById('tripType').value;
+
+    let basePrice = 0;
+    let perKmRate = 0;
+
+    if (carType === 'Compact') {
+        basePrice = 100;
+        perKmRate = 10;
+    } else if (carType === 'Sedan') {
+        basePrice = 500;
+        perKmRate = 30;
+    } else if (carType === 'SUV') {
+        basePrice = 300;
+        perKmRate = 20;
+    }
+
+    let price = basePrice + (perKmRate * distance);
+
+    // Calculate additional charge based on time difference
+    const [departureHour, departureMinute] = departureTime.split(':');
+    const departureDate = new Date();
+    departureDate.setHours(parseInt(departureHour));
+    departureDate.setMinutes(parseInt(departureMinute));
+    departureDate.setSeconds(0);
+
+    const currentTime = new Date();
+    const timeDifference = (departureDate - currentTime) / (1000 * 60 * 60); // Difference in hours
+
+    if (timeDifference < 3) {
+        price += 800;
+    } else if (timeDifference < 6) {
+        price += 500;
+    } else if (timeDifference < 12) {
+        price += 200;
+    }
+
+    // Double the price if trip type is "Two Way"
+    if (tripType === 'Two Way') {
+        price = 2*price - 0.2*price;
+    }
+    alert(`The distance between the selected points is ${distance.toFixed(2)} kilometers.`);
+
+    document.getElementById('price').value = `${price.toFixed(2)}`;
+}
+
+
+document.getElementById('departureTime').addEventListener('change', calculateDistance);
+document.getElementById('carType').addEventListener('change', calculateDistance);
+document.getElementById('tripType').addEventListener('change', calculateDistance);
+
+document.getElementById('hostTripForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // Calculate distance, estimated arrival time, and price
+    calculateDistance();
+
+    // Collect form data
+    const formData = {
+        userId: document.getElementById('userId').value,
+        startingPoint: document.getElementById('startingPoint').value,
+        destination: document.getElementById('destination').value,
+        carType: document.getElementById('carType').value,
+        tripType: document.getElementById('tripType').value,
+        date: document.getElementById('date').value,
+        departureTime: document.getElementById('departureTime').value,
+        arrivalTime: document.getElementById('arrivalTime').value,
+        price: document.getElementById('price').value
+    };
+
+        // Validate form data
+        for (const key in formData) {
+            if (formData[key] === '') {
+                alert('Please fill all the fields.');
+                console.log('Missing field:', key);
+                return;
+            }
+        }
+
+        console.log('Form data:', formData);
+
+        // Send form data to backend
+        axios.post('http://192.168.89.247:8080/api/trips', formData)
+            .then(response => {
+                alert('Trip hosted successfully!');
+                window.location.href = 'travel-details-student.html';
+            })
+            .catch(error => {
+                console.error('There was an error hosting the trip!', error);
+                alert('Failed to host the trip.');
+            });
+    });
+});
+    </script>
+  
+    
+</body>
+</html>

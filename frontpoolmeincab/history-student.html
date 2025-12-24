@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - PoolMeIn Inc.</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+       
+        <nav>
+            <a href="host-student.html">Host</a>
+            <a href="available-cabs-student.html">Available Cabs</a>
+            <a href="travel-details-student.html">Travel Details</a>
+            <a href="history-student.html" class="active">History</a>
+            <a href="student-profile.html">Profile</a>
+        </nav>
+        <div class="underline"></div>
+    </header>
+    <main>
+        <section class="history-section">
+            <h2 class="history-title">Recent Cabs</h2>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Starting Point</th>
+                        <th>Destination</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Price</th>
+                        <th>Passengers</th>
+                    </tr>
+                </thead>
+                <tbody id="historyList">
+                    <!-- Trip history will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <div class="social-media">
+            <a href="#"><img src="images/facebook-icon.png" alt="Facebook"></a>
+            <a href="#"><img src="images/twitter-icon.png" alt="Twitter"></a>
+            <a href="#"><img src="images/instagram-icon.png" alt="LinkedIn"></a>
+        </div>
+        <p>&copy; 2024 PoolMeIn Inc. All rights reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const userId = user.userId;
+            const id= user.id;
+
+            if (!user) {
+                document.getElementById('historyList').innerHTML = '<tr><td colspan="6">Please log in to view your history.</td></tr>';
+                return;
+            }
+
+                 axios.get(`http://192.168.89.247:8080/api/trips/history/${id}?userId=${userId}`)
+                .then(response => {
+                    const trips = response.data;
+                    const historyList = document.getElementById('historyList');
+
+                    if (trips.length === 0) {
+                        historyList.innerHTML = '<tr><td colspan="6">No trip history available.</td></tr>';
+                        return;
+                    }
+
+                    trips.forEach(trip => {
+                        const tripRow = document.createElement('tr');
+                        tripRow.innerHTML = `
+                            <td>${trip.startingPoint}</td>
+                            <td>${trip.destination}</td>
+                            <td>${trip.date}</td>
+                            <td>${trip.departureTime}</td>
+                            <td>${trip.price/(trip.passengers.length)}</td> 
+                            <td>${trip.passengers.length}</td>
+                        `;
+                        historyList.appendChild(tripRow);
+                    });
+                })
+                .catch(error => {
+                    console.error('There was an error fetching the trip history!', error);
+                    alert('Failed to fetch trip history.');
+                });
+        });
+    </script>
+  
+    
+</body>
+</html>

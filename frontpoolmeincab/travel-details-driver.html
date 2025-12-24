@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Details - PoolMeIn Inc.</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+       
+        <nav>
+            <a href="host-driver.html">Host</a>
+            <a href="available-cabs-driver.html">Available Cabs</a>
+            <a href="travel-details-driver.html" class="active">Travel Details</a>
+            <a href="history-driver.html">History</a>
+            <a href="driver-profile.html">Profile</a>
+        </nav>
+        <div class="underline"></div>
+    </header>
+    <main>
+        <section class="travel-details">
+            <div class="trip-id-container">
+                <span class="trip-id">TRIP ID :</span>
+                <span class="trip-id-value" id="tripId"></span>
+            </div>
+            <div class="details-container">
+                <div class="detail-item">
+                    <p class="heading">Starting Point</p>
+                    <p id="startingPoint"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Destination</p>
+                    <p id="destination"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Start Time</p>
+                    <p id="startTime"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Reach Time</p>
+                    <p id="reachTime"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">OTP</p>
+                    <p id="otp"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Passengers</p>
+                    <p id="passengers"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Car Number</p>
+                    <p id="carNumber"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Car Model</p>
+                    <p id="carModel"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Host</p>
+                    <p id="host"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Host Phone No.</p>
+                    <p id="hostPhone"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Driver Phone No.</p>
+                    <p id="driverPhone"></p>
+                </div>
+                <div class="detail-item">
+                    <p class="heading">Price</p>
+                    <p id="price"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="social-media">
+            <a href="#"><img src="images/facebook-icon.png" alt="Facebook"></a>
+            <a href="#"><img src="images/twitter-icon.png" alt="Twitter"></a>
+        </div>
+        <p>&copy; 2024 PoolMeIn Inc. All rights reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+       document.addEventListener('DOMContentLoaded', function() {
+    const user = JSON.parse(localStorage.getItem('user'));
+    const userId = user.userId;
+
+    axios.get(`http://192.168.89.247:8080/api/trips/details?userId=${userId}`)
+        .then(response => {
+            const trip = response.data;
+
+            if (!trip) {
+                document.getElementById('tripId').innerText = 'No trip details available.';
+                return;
+            }
+
+            document.getElementById('tripId').innerText = trip.travelId;
+            document.getElementById('startingPoint').innerText = trip.startingPoint;
+            document.getElementById('destination').innerText = trip.destination;
+            document.getElementById('startTime').innerText = trip.departureTime;
+            document.getElementById('reachTime').innerText = trip.arrivalTime;
+            document.getElementById('otp').innerText = trip.otp;
+            document.getElementById('passengers').innerText = trip.passengers.join(',');
+
+            // Display host details
+            document.getElementById('host').innerText = trip.hostName;
+            document.getElementById('hostPhone').innerText = trip.hostPhone;
+
+            // If the host is a driver
+            if (trip.userId == trip.driverId) {
+                document.getElementById('driverPhone').innerText = trip.hostPhone;
+                document.getElementById('carNumber').innerText = trip.carNumber;
+                document.getElementById('carModel').innerText = trip.carType;
+            } else if (trip.driverId) {
+                // If the host is a student or faculty and a driver has booked the trip
+                document.getElementById('driverPhone').innerText = trip.driverPhone;
+                document.getElementById('carNumber').innerText = trip.carNumber;
+                document.getElementById('carModel').innerText = trip.carType;
+            } else {
+                // Leave driver details blank if no driver has booked the trip
+                document.getElementById('driverPhone').innerText = '';
+                document.getElementById('carNumber').innerText = '';
+                document.getElementById('carModel').innerText = '';
+            }
+
+            document.getElementById('price').innerText = trip.price;
+        })
+        .catch(error => {
+            console.error('Error fetching trip details:', error);
+            alert('Failed to fetch trip details.');
+        });
+        });
+    </script>
+    
+    
+</body>
+</html>

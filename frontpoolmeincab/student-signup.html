@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - PoolMeIn Inc.</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+      
+        <h1 class="header-title"><span class="highlight">PoolMeIn</span> Inc.</h1>
+    </header>
+    <div class="underline"></div>
+    <main>
+        <div class="profile-container">
+           
+            <form id="signupForm">
+                <div class="profile-item">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="profile-item">
+                    <label for="phone">Phone Number:</label>
+                    <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="profile-item">
+                    <label for="email">Email ID:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="profile-item">
+                    <label for="studentId">Student ID:</label>
+                    <input type="text" id="studentId" name="studentId" placeholder="Enter your student ID" required>
+                </div>
+                <div class="profile-item">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <div class="profile-item">
+                    <label for="profilePicture">Profile Picture:</label>
+                    <input type="file" id="profilePicture" name="profilePicture" accept="image/*" required>
+                </div>
+                <button type="button" id="signupButton" class="btn">Sign Up</button>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <div class="social-media">
+            <a href="#"><img src="images/facebook-icon.png" alt="Facebook"></a>
+            <a href="#"><img src="images/twitter-icon.png" alt="Twitter"></a>
+        </div>
+        <div class="footer-content">
+            <p>&copy; 2024 PoolMeIn Inc. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        document.getElementById('signupButton').addEventListener('click', () => {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const studentId = document.getElementById('studentId').value;
+            const password = document.getElementById('password').value;
+            const profilePicture = document.getElementById('profilePicture').files[0];
+            
+            // Form validation
+            if (!name || !phone || !email || !studentId || !password ) {
+                alert("Please fill in all the fields.");
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+
+            const user = {
+                userId: studentId,
+                password: password,
+                userType: 'STUDENT',
+                name: name,
+                phone: phone,
+                email: email,
+                studentId: studentId
+            };
+
+            const formData = new FormData();
+            formData.append('user', JSON.stringify(user));
+            formData.append('profilePicture', profilePicture);
+
+            axios.post('http://192.168.89.247:8080/api/auth/signup', formData)
+                .then(response => {
+                    alert('Signup successful!');
+                    console.log(response.data);
+                    window.location.href = 'student.html';
+                })
+                .catch(error => {
+                    console.error('Error signing up:', error);
+                    alert('Signup failed. Please try again.');
+                });
+        });
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(email).toLowerCase());
+        }
+    </script>
+   
+    
+</body>
+</html>

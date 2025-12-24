@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - PoolMeIn Inc.</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+     
+        <nav>
+            <a href="host-faculty.html">Host</a>
+            <a href="available-cabs-faculty.html">Available Cabs</a>
+            <a href="travel-details-faculty.html">Travel Details</a>
+            <a href="history-faculty.html">History</a>
+            <a href="faculty-profile.html" class="active">Profile</a>
+        </nav>
+        <div class="underline"></div>
+    </header>
+    <main>
+        <section class="profile-section">
+            <div class="profile-container">
+                <div class="profile-pic">
+                    <img id="profilePic" src="images/logo.png" alt="Profile Picture">
+                </div>
+                <div class="profile-details">
+                    <div class="profile-item">
+                        <label for="name">Name</label>
+                        <p id="name"></p>
+                    </div>
+                    <div class="profile-item">
+                        <label for="phone">Phone</label>
+                        <p id="phone"></p>
+                    </div>
+                    <div class="profile-item">
+                        <label for="email">Email ID</label>
+                        <p id="email"></p>
+                    </div>
+                    <div class="profile-item">
+                        <label for="facultyId">Staff ID</label>
+                        <p id="facultyId"></p>
+                    </div>
+                </div>
+            </div>
+            <button class="signout-btn" onclick="signOut()">Sign Out</button>
+        </section>
+    </main>
+    <footer>
+        <div class="social-media">
+            <a href="#"><img src="images/facebook-icon.png" alt="Facebook"></a>
+            <a href="#"><img src="images/twitter-icon.png" alt="Twitter"></a>
+        </div>
+        <p>&copy; 2024 PoolMeIn Inc. All rights reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let user = JSON.parse(localStorage.getItem('user'));
+
+            if (!user || !user.name || !user.phone || !user.email || !user.facultyId) {
+                const userId = localStorage.getItem('userId');
+                
+                if (!userId) {
+                    document.getElementById('name').innerText = 'Please log in to view your profile.';
+                    return;
+                }
+
+                axios.get(`http://192.168.89.247:8080/api/users/${userId}`)
+                    .then(response => {
+                        user = response.data;
+                        localStorage.setItem('user', JSON.stringify(user));
+                        console.log('User data:', user);
+                        populateProfile(user);
+                    })
+                    .catch(error => {
+                        console.error('Error fetching user profile data:', error);
+                        document.getElementById('name').innerText = 'Error loading profile. Please try again later.';
+                    });
+            } else {
+                populateProfile(user);
+            }
+        });
+
+        function populateProfile(user) {
+            document.getElementById('name').innerText = user.name;
+            document.getElementById('phone').innerText = user.phone;
+            document.getElementById('email').innerText = user.email;
+            document.getElementById('facultyId').innerText = user.facultyId;
+            document.getElementById('profilePic').src = `http://192.168.89.247:8080${user.profilePictureUrl}` || 'images/logo.png';
+        }
+
+        function signOut() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('userId');
+            window.location.href = 'faculty.html';
+        }
+    </script>
+  
+    
+</body>
+</html>

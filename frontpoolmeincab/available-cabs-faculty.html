@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Cabs - PoolMeIn Inc.</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+       
+        <nav>
+            <a href="host-faculty.html">Host</a>
+            <a href="available-cabs-faculty.html" class="active">Available Cabs</a>
+            <a href="travel-details-faculty.html">Travel Details</a>
+            <a href="history-faculty.html">History</a>
+            <a href="faculty-profile.html">Profile</a>
+        </nav>
+        <div class="underline"></div>
+    </header>
+    <main>
+        <section class="cab-search">
+            <div class="search-container">
+                <input type="text" id="searchQuery" class="styled-input" placeholder="Enter your search...">
+                <select id="filterCategory" class="styled-input">
+                    <option value="">Select Category</option>
+                    <option value="arrival">Arrival</option>
+                    <option value="destination">Destination</option>
+                </select>
+                <input type="date" id="searchDate" class="styled-input">
+                <button class="search-btn" onclick="fetchAndDisplayTrips(true)">Search</button>
+            </div>
+        </section>
+        <section class="cab-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DEP</th>
+                        <th>ARR</th>
+                        <th>DATE</th>
+                        <th>TIME</th>
+                        <th>PRICE(Rs.)</th>
+                        <th>Passengers</th>
+                        <th>Car Type</th>
+                        <th>One/Two Way</th>
+                        <th>Ride?</th>
+                    </tr>
+                </thead>
+                <tbody id="cabList">
+                    <!-- Trips will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <div id="bookedModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookedModal()">&times;</span>
+            <p>RIDE BOOKED!</p>
+            <img src="images/car-icon.jpg" alt="Car">
+        </div>
+    </div>
+    <footer>
+        <div class="social-media">
+            <a href="#"><img src="images/facebook-icon.png" alt="Facebook"></a>
+            <a href="#"><img src="images/twitter-icon.png" alt="Twitter"></a>
+            <a href="#"><img src="images/instagram-icon.png" alt="LinkedIn"></a>
+        </div>
+        <p>&copy; 2024 PoolMeIn Inc. All rights reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        function showBookedModal() {
+            document.getElementById("bookedModal").style.display = "block";
+        }
+
+        function closeBookedModal() {
+            document.getElementById("bookedModal").style.display = "none";
+        }
+
+        function bookTrip(tripId) {
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            const bookingRequest = {
+                userId: user.userId,
+                tripId: tripId
+            };
+            console.log('Booking Request:', bookingRequest); // Log the booking request data
+
+            axios.post('http://192.168.89.247:8080/api/bookings', bookingRequest)
+                .then(response => {
+                    showBookedModal();
+                    user.travelId = response.data.trip.travelId;
+                    localStorage.setItem('user', JSON.stringify(user));
+                })
+                .catch(error => {
+                    console.error('There was an error booking the trip!', error);
+                    alert('Failed to book the trip: ' + JSON.stringify(error.response.data));
+                });
+        }
+
+        function fetchAndDisplayTrips(search = false) {
+    const searchDate = document.getElementById('searchDate').value;
+    const searchQuery = document.getElementById('searchQuery').value;
+    const filterCategory = document.getElementById('filterCategory').value;
+
+    const params = {};
+    if (search) {
+        if (searchDate) {
+            console.log("Formatted Date:", searchDate); // Log the date to verify the format
+            params.date = searchDate;
+        }
+        if (searchQuery) {
+            if (filterCategory === "arrival") {
+                params.arrival = searchQuery;
+            } else if (filterCategory === "destination") {
+                params.destination = searchQuery;
+            }
+        }
+    }
+
+    console.log('Params:', params); // Log the parameters being sent
+
+    axios.get('http://localhost:8080/api/trips/available', { params })
+        .then(response => {
+            const trips = response.data;
+            console.log('Fetched trips:', trips);
+            if (!Array.isArray(trips)) {
+                console.error('Expected an array but got:', trips);
+                alert('Failed to fetch available trips.');
+                return;
+            }
+            const cabList = document.getElementById('cabList');
+            cabList.innerHTML = ''; // Clear existing rows
+
+            // Use a Set to track unique trip IDs to prevent duplicates
+            const uniqueTripIds = new Set();
+            trips.forEach(trip => {
+                if (!uniqueTripIds.has(trip.id)) {
+                    uniqueTripIds.add(trip.id);
+                    const tripRow = document.createElement('tr');
+                    tripRow.innerHTML = `
+                        <td>${trip.startingPoint}</td>
+                        <td>${trip.destination}</td>
+                        <td>${trip.date}</td>
+                        <td>${trip.departureTime}</td>
+                        <td>${trip.price}</td>
+                        <td>${trip.passengers.length}</td>
+                        <td>${trip.carType}</td>
+                        <td>${trip.tripType}</td>
+                        <td><button class="btn book-btn" onclick="bookTrip(${trip.id})">Book</button></td>
+                    `;
+                    cabList.appendChild(tripRow);
+                }
+            });
+        })
+        .catch(error => {
+            console.error('There was an error fetching the trips!', error);
+            alert('Failed to fetch available trips.');
+        });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetchAndDisplayTrips(); // Load all available trips initially
+});
+
+
+        // Ensure button works on mobile by handling touch events
+        document.querySelectorAll('.btn.book-btn').forEach(button => {
+            button.addEventListener('touchstart', function(event) {
+                event.preventDefault(); // Prevent default touch event behavior
+                this.click(); // Trigger click event
+            });
+        });
+    </script>
+   
+    
+</body>
+</html>

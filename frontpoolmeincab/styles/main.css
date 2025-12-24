@@ -1,0 +1,1071 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    color: #FFFFFF;
+}
+
+header {
+    padding: 20px 20px 10px;
+    text-align: left;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    overflow-x: auto; /* Add horizontal scrolling */
+    white-space: nowrap; /* Prevent wrapping of elements */
+    margin-bottom: 20px;
+}
+
+header nav a {
+    color: #ffffff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 1.4em;
+    transition: color 0.3s ease;
+}
+
+header nav a.active {
+    color: #5dc2c2;
+}
+
+header nav a:hover {
+    color: #5dc2c2;
+}
+
+.underline {
+    border-bottom: 2px solid #FFFFFF;
+    margin-top: 10px;
+    width: 100%;
+}
+
+main {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.welcome-text {
+    text-align: center;
+    margin: 60px 0 40px;
+}
+
+.welcome-text h1 {
+    margin: 0;
+    font-size: 3.5em;
+}
+
+.welcome-text p {
+    margin: 10px 0;
+    font-size: 2.3em;
+}
+
+.highlight {
+    color: #5dc2c2;
+}
+
+.login-form {
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+}
+
+.login-form form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-form label {
+    margin: 20px 0 10px;
+    font-size: 1.4em;
+}
+
+.login-form input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #5dc2c2;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    color: #FFFFFF;
+    text-align: center;
+    transition: border-color 0.3s ease;
+    font-size: 1.4em;
+}
+
+.login-form input:focus {
+    border-color: #48a7a7;
+    outline: none;
+}
+
+.login-form .button-group {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.login-form .btn {
+    padding: 8px 18px;
+    border: 2px solid #5dc2c2;
+    border-radius: 25px;
+    background-color: transparent;
+    color: #5dc2c2;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    flex: 1;
+    margin: 0 5px;
+    font-size: 1.4em;
+}
+
+.login-form .btn:hover {
+    background-color: #5dc2c2;
+    color: #121212;
+}
+
+.host-form {
+    padding: 20px;
+    width: 300px;
+    text-align: left;
+}
+
+.host-form label {
+    display: block;
+    margin: 20px 0 10px;
+    font-size: 1.4em;
+}
+
+.host-form select,
+.host-form input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #5dc2c2;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    color: #FFFFFF;
+    width: 100%;
+    transition: border-color 0.3s ease;
+    font-size: 1.2em;
+}
+
+.host-form input:focus,
+.host-form select:focus {
+    border-color: #48a7a7;
+    outline: none;
+}
+
+.host-form button {
+    padding: 10px 20px;
+    border: 2px solid #5dc2c2;
+    border-radius: 25px;
+    background-color: transparent;
+    color: #5dc2c2;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1.4em;
+    width: 100%;
+    text-align: center;
+}
+
+.host-form button:hover {
+    background-color: #5dc2c2;
+    color: #121212;
+}
+.cab-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    overflow-x: auto; /* Add horizontal scrolling */
+    white-space: nowrap; /* Prevent wrapping of elements */
+    width: 100%; /* Ensure it fits within the parent container */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+.cab-search input[type="text"],
+.cab-search select,
+.cab-search input[type="date"],
+.cab-search button {
+    padding: 10px;
+    border: 1px solid #5dc2c2;
+    background-color: #f5f7fa; /* Background color */
+    color: #000000; /* Text color */
+    font-size: 1.2em;
+    transition: border-color 0.3s ease;
+}
+
+.cab-search input[type="text"] {
+    border-radius: 25px 0 0 25px;
+    width: 200px; /* Adjust width for larger screens */
+    flex: 1; /* Allow flexible width */
+    border-right: none; /* Remove right border */
+}
+
+.cab-search select {
+    border-radius: 0;
+    border-left: none;
+    border-right: none; /* Remove right border */
+    width: 150px; /* Fixed width */
+    flex: 1; /* Allow flexible width */
+}
+
+.cab-search input[type="date"] {
+    border-radius: 0;
+    border-left: none;
+    border-right: none; /* Remove right border */
+    width: 150px; /* Fixed width */
+    flex: 1; /* Allow flexible width */
+}
+
+.cab-search button {
+    padding: 10px 20px;
+    border: 1px solid #5dc2c2;
+    border-radius: 0 25px 25px 0;
+    background-color: #5dc2c2;
+    color: #121212;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin-left: -1px; /* To fix border overlap */
+}
+
+.cab-search button:hover {
+    background-color: #5dc2c2;
+    color: #121212;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cab-search {
+        flex-direction: column; /* Stack elements vertically on smaller screens */
+        align-items: stretch; /* Stretch elements to full width */
+    }
+
+    .cab-search input[type="text"],
+    .cab-search select,
+    .cab-search input[type="date"],
+    .cab-search button {
+        width: 50%; /* Full width on smaller screens */
+        margin: 5px 0; /* Add margin between elements */
+        border-radius: 25px; /* Round borders for better appearance */
+    }
+
+    .cab-search input[type="text"] {
+        border-radius: 25px 25px 0 0;
+    }
+
+    .cab-search button {
+        border-radius: 0 0 25px 25px;
+        margin-left: 0; /* Reset margin */
+        width: fit-content;
+    }
+}
+
+
+
+/* Make table container scrollable */
+.cab-list {
+    width: 101%;
+    overflow-x: auto;
+}
+
+.cab-list table {
+    width: 100%;
+    min-width: 600px; /* Adjust this value as needed */
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.cab-list th, .cab-list td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.cab-list th {
+    background-color: #1f1f1f;
+    color: #5dc2c2;
+}
+
+.cab-list td {
+    background-color: #121212;
+}
+
+.cab-list .book-btn {
+    padding: 8px 18px;
+    border: 2px solid #5dc2c2;
+    border-radius: 25px;
+    background-color: transparent;
+    color: #5dc2c2;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cab-list .book-btn:hover {
+    background-color: #5dc2c2;
+    color: #121212;
+}
+
+.travel-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.trip-id-container {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.trip-id-container .trip-id {
+    color: #5dc2c2;
+    font-size: 2em;
+}
+
+.trip-id-container .trip-id-value {
+    color: #ffffff;
+    font-size: 2em;
+
+}
+
+.details-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+}
+
+.detail-item {
+    background-color: #1f1f1f;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+}
+
+.detail-item p {
+    margin: 10px 0;
+    font-size: 1.2em;
+}
+
+.detail-item p.heading {
+    color: #5dc2c2;
+    margin-bottom: 5px;
+}
+
+.detail-item p.trip-id {
+    color: #5dc2c2;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+    background-color: #5dc2c2;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.modal-content p {
+    font-size: 2em;
+    color: #121212;
+    margin: 0;
+}
+
+.modal-content img {
+    width: 50px;
+    height: 50px;
+    margin-top: 10px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.developers {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.developers h2 {
+    margin: 20px 0;
+    font-size: 1.5em;
+}
+
+.developer-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.developer {
+    text-align: center;
+}
+
+.developer img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #f3f3f3;
+}
+
+.developer p {
+    margin-top: 10px;
+    font-size: 1.2em;
+}
+
+footer {
+    background-color: transparent;
+    padding: 20px;
+    text-align: center;
+    margin-top: auto; /* Ensure footer sticks to the bottom */
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-content p {
+    margin: 5px 0;
+}
+
+.social-media {
+    margin-top: 10px;
+}
+
+.social-media a {
+    margin: 0 10px;
+}
+
+.social-media img {
+    width: 40px;
+    height: 40px;
+}
+
+@media (max-width: 768px) {
+    header nav a {
+        font-size: 1.2em;
+    }
+
+    main {
+        padding: 10px;
+        height: auto;
+    }
+
+    .welcome-text {
+        margin: 40px 0 20px;
+    }
+
+    .developer-list {
+        flex-direction: column;
+    }
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    color: #FFFFFF;
+}
+
+header {
+    padding: 20px 20px 10px;
+    text-align: left;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+header nav a {
+    color: #ffffff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 1.4em;
+    transition: color 0.3s ease;
+}
+
+header nav a.active {
+    color: #5dc2c2;
+}
+
+header nav a:hover {
+    color: #5dc2c2;
+}
+
+.underline {
+    border-bottom: 2px solid #FFFFFF;
+    margin-top: 10px;
+    width: 100%;
+}
+
+main {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Specific styles for the profile page */
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.profile-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+.profile-pic {
+    margin-right: 20px;
+}
+
+.profile-pic img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #f3f3f3;
+}
+
+.profile-details {
+    flex-grow: 1;
+}
+
+.profile-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-item label {
+    font-size: 1.4em;
+    color: #5dc2c2;
+    min-width: 150px;
+}
+
+.profile-item p {
+    font-size: 1.4em;
+    margin: 0;
+}
+
+/* Stylized button */
+.signout-btn {
+    padding: 6px 14px; /* Decreased padding */
+    border: 2px solid #5dc2c2;
+    border-radius: 25px;
+    background-color: transparent;
+    color: #5dc2c2;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1.2em; /* Decreased font size */
+    width: auto;
+    text-align: center;
+    margin-top: 20px; /* Added margin-top for spacing */
+}
+
+.signout-btn:hover {
+    background-color: #5dc2c2;
+    color: #121212;
+}
+
+footer {
+    background-color: transparent;
+    padding: 20px;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-content p {
+    margin: 5px 0;
+}
+
+.social-media {
+    margin-top: 10px;
+}
+
+.social-media a {
+    margin: 0 10px;
+}
+
+.social-media img {
+    width: 40px;
+    height: 40px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    header nav a {
+        font-size: 1.2em;
+    }
+
+    main {
+        padding: 10px;
+        height: auto;
+    }
+
+    .profile-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile-pic {
+        margin-bottom: 20px;
+    }
+
+    .profile-details {
+        width: 100%;
+    }
+
+    .profile-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-item label, 
+    .profile-item p, 
+    .signout-btn {
+        font-size: 1.2em;
+    }
+}
+
+/* Existing styles for other pages */
+.welcome-text {
+    text-align: center;
+    margin: 60px 0 40px;
+}
+
+.welcome-text h1 {
+    margin: 0;
+    font-size: 3.5em;
+}
+
+.welcome-text p {
+    margin: 10px 0;
+    font-size: 2.3em;
+}
+
+.highlight {
+    color: #5dc2c2;
+}
+
+.login-form {
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+}
+
+.login-form form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-form label {
+    margin: 20px 0 10px;
+    font-size: 1.4em;
+}
+
+.login-form input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #5dc2c2;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    color: #FFFFFF;
+    text-align: center;
+    transition: border-color 0.3s ease;
+    font-size: 1.4em;
+}
+
+.login-form input:focus {
+    border-color: #48a7a7;
+    outline: none;
+}
+
+.login-form .button-group {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.login-form .btn {
+    padding: 8px 18px;
+    border: 2px solid #5dc2c2;
+    border-radius: 25px;
+    background-color: transparent;
+    color: #5dc2c2;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    flex: 1;
+    margin: 0 5px;
+    font-size: 1.4em;
+}
+
+.login-form .btn:hover {
+    background-color: #5dc2c2;
+    color: #121212;
+}
+
+.host-form {
+    padding: 20px;
+    width: 300px;
+    text-align: left;
+}
+
+.host-form label {
+    display: block;
+    margin: 20px 0 10px;
+    font-size: 1.4em;
+}
+
+.host-form select,
+.host-form input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #5dc2c2;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    color: #FFFFFF;
+    width: 100%;
+    transition: border-color 0.3s ease;
+    font-size: 1.2em;
+}
+
+.host-form input:focus,
+.host-form select:focus {
+    border-color: #48a7a7;
+    outline: none;
+}
+
+.host-form button {
+    padding: 10px 20px;
+    border: 2px solid #5dc2c2;
+    border-radius: 25px;
+    background-color: transparent;
+    color: #5dc2c2;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1.4em;
+    width: 100%;
+}
+
+.profile-item input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #5dc2c2;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    color: #FFFFFF;
+    text-align: left;
+    width: 100%;
+    transition: border-color 0.3s ease;
+    font-size: 1.4em;
+}
+
+.profile-item input:focus {
+    border-color: #48a7a7;
+    outline: none;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    color: #FFFFFF;
+}
+
+header {
+    padding: 20px 20px 10px;
+    text-align: left;
+}
+
+.header-title {
+    color: #FFFFFF;
+    font-size: 2.5em; /* Increased font size */
+}
+
+.header-title .highlight {
+    color: #5dc2c2;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+header nav a {
+    color: #ffffff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 1.4em;
+    transition: color 0.3s ease;
+}
+
+header nav a.active {
+    color: #5dc2c2;
+}
+
+header nav a:hover {
+    color: #5dc2c2;
+}
+
+.underline {
+    border-bottom: 2px solid #FFFFFF;
+    margin-top: 10px;
+    width: 100%;
+}
+
+main {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.profile-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+.profile-pic {
+    margin-right: 20px;
+    position: relative;
+}
+
+.profile-pic img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #f3f3f3;
+}
+
+.upload-input {
+    display: none;
+}
+
+.profile-details {
+    flex-grow: 1;
+}
+
+.profile-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-item label {
+    font-size: 1.4em;
+    color: #5dc2c2;
+    min-width: 150px;
+}
+
+.profile-item p, .profile-item input {
+    font-size: 1.4em;
+    margin: 0;
+    background: none;
+    border: none;
+    color: #ffffff;
+}
+
+.profile-item input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #5dc2c2;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    text-align: left;
+    width: 100%;
+    transition: border-color 0.3s ease;
+}
+
+.profile-item input:focus {
+    border-color: #48a7a7;
+    outline: none;
+}
+
+/* Stylized button */
+.signout-btn, .signup-btn, .btn {
+    padding: 6px 14px;
+    border: 2px solid #5dc2c2;
+    border-radius: 25px;
+    background-color: transparent;
+    color: #5dc2c2;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1.2em;
+    width: auto;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.signout-btn:hover, .signup-btn:hover, .btn:hover {
+    background-color: #5dc2c2;
+    color: #121212;
+}
+
+footer {
+    background-color: transparent;
+    padding: 20px;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-content p {
+    margin: 5px 0;
+}
+
+.social-media {
+    margin-top: 10px;
+}
+
+.social-media a {
+    margin: 0 10px;
+}
+
+.social-media img {
+    width: 40px;
+    height: 40px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    header nav a {
+        font-size: 1.2em;
+    }
+
+    main {
+        padding: 10px;
+        height: auto;
+    }
+
+    .profile-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile-pic {
+        margin-bottom: 20px;
+    }
+
+    .profile-details {
+        width: 100%;
+    }
+
+    .profile-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-item label, 
+    .profile-item p, 
+    .signout-btn, .signup-btn {
+        font-size: 1.2em;
+    }
+}
+
+.history-section {
+    padding: 20px;
+    text-align: center;
+    width: 101%;
+    overflow-x:auto;
+}
+
+.history-title {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #5dc2c2; /* Match with the PoolMeIn color scheme */
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th, .history-table td {
+    padding: 10px;
+    border: 1px solid #5dc2c2; /* Match with the PoolMeIn color scheme */
+    text-align: center;
+    color: #FFFFFF; /* Match with the PoolMeIn color scheme */
+}
+
+.history-table th {
+    background-color: #121212; /* Match with the PoolMeIn color scheme */
+}
+
+.history-table tr:nth-child(even) {
+    background-color: #2a2a2a; /* Match with the PoolMeIn color scheme */
+}
+
+.history-table tr:hover {
+    background-color: #5dc2c2; /* Match with the PoolMeIn color scheme */
+    color: #121212; /* Match with the PoolMeIn color scheme */
+}
